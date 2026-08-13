@@ -1,6 +1,6 @@
 ---
 name: playground
-description: Creates interactive HTML playgrounds — self-contained single-file explorers that let users configure something visually through controls, see a live preview, and copy out a prompt. Use when the user asks to make a playground, explorer, or interactive tool for a topic.
+description: Creates interactive HTML playgrounds — self-contained single-file explorers that let users configure something visually through controls, see a live preview, and copy out a prompt. Use when the user asks to make a playground, explorer, or interactive tool for a topic, when the user says "show me in a playground", or when a visual, layout, or user-interface choice is about to be presented as a list of prose options.
 ---
 
 # Playground Builder
@@ -65,6 +65,41 @@ function updatePrompt() {
   prompt.textContent = `Update the card to use ${parts.join(', ')}.`;
 }
 ```
+
+## Decision playgrounds — deciding by seeing
+
+When the playground exists to settle a design or layout choice (rather than to explore a
+topic), these rules apply on top of the core requirements:
+
+- **Offer the playground instead of prose options.** When a visual or interactive choice
+  would otherwise go out as a list of described alternatives, build the playground that
+  renders every option live and let the user pick by seeing.
+- **Model the REAL context, not an idealized mock.** Before writing any HTML, read the
+  actual component source, take a screenshot, or measure the real thing — never build the
+  mock from memory. Render the actual device frame at its true dimensions, the existing
+  chrome and sibling components, the house style, and realistic data. Model the real
+  architecture (if a surface is always-on behind the element, render it; if the element
+  sits over variable content like a photo slideshow, cycle realistic states — bright, dark,
+  busy — behind it). A playground built on a wrong premise wastes the entire round.
+- **One control per open question.** Every point of contention gets its own toggle or
+  slider so each can be settled independently. When options carry different costs, put the
+  cost front and center in the playground (for example a running cost readout that moves
+  with the choices).
+- **Expect several tight micro-refinement rounds.** The user drives adjustment cycles —
+  size, position, corner, overflow behavior — before locking. When a requested tweak has no
+  control, prefer adding the control over hand-editing a value; re-open the playground
+  after each file edit. Do not push for a single approval or implement in the real
+  component until the playground is right.
+- **The prompt records every settled choice, defaults included.** The core "only mention
+  non-default values" rule does not apply here — the playground's whole output IS the
+  decision, so the final prompt states each chosen option explicitly whether or not it was
+  the default.
+- **Spatial and layout problems get a coordinate grid.** Render a labelled coordinate grid
+  (center line marked) over the real frame, draw each component's measured bounding box
+  with its x/y/width/height, include a coordinate table, and detect overlaps automatically
+  — so placement is verified against real coordinates, not eyeballed, and new controls are
+  checked against the existing map before they are added. Make the grid and boxes a
+  toggle, off by default, so the measurement layer never fights deciding by seeing.
 
 ## Common mistakes to avoid
 
