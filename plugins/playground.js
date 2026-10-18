@@ -14,6 +14,13 @@
  *   playground/templates/code-map           — codebase architecture diagrams
  */
 
-export const PlaygroundPlugin = async () => {
-  return {};
+// Dual V1+V2 no-op shape (OpenCode 2.0 requires a default export with id + setup;
+// OpenCode 1.18.29+ accepts the same object via server()). Only `default` is
+// exported — V1 treats every export as a plugin.
+export default {
+  id: "playground",
+  setup() {},
+  async server() {
+    return {};
+  },
 };
